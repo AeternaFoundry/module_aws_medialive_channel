@@ -720,6 +720,10 @@ Optional:
     - maintenance (block):
         - maintenance_day (required)
         - maintenance_start_time (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
     - vpc (block):
         - public_address_allocation_ids (required)
         - security_group_ids (optional)
@@ -1601,6 +1605,11 @@ EOT
     maintenance = optional(object({
       maintenance_day        = string
       maintenance_start_time = string
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
     }))
     vpc = optional(object({
       public_address_allocation_ids = list(string)
